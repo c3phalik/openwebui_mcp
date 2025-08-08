@@ -1,0 +1,33 @@
+services:
+  mcpo-server:
+    build: ./mcpo
+    ports:
+      - "8888:8888"
+    environment:
+      - N8N_MCP_SERVER_URL=${N8N_MCP_SERVER_URL}
+      - N8N_MCP_SERVER_TOKEN=${N8N_MCP_SERVER_TOKEN}
+      - MCPO_API_KEY=${MCPO_API_KEY:-top-secret}
+    restart: unless-stopped
+    networks:
+      - openwebui-network
+
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    
+    ports:
+      - "8889:8080"
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      - ENABLE_DIRECT_CONNECTIONS=true
+      - WEBAUTH_ENABLED=false
+    restart: unless-stopped
+    networks:
+      - openwebui-network
+
+volumes:
+  open-webui:
+
+networks:
+  openwebui-network:
+    driver: bridge

@@ -15,7 +15,7 @@ services:
     image: ghcr.io/open-webui/open-webui:main
     
     ports:
-      - "8889:8080"
+      - "3000:8080"
     volumes:
       - open-webui:/app/backend/data
     environment:
